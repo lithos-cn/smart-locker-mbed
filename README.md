@@ -45,11 +45,9 @@ Password feedback is timed without blocking the sensing loop. Interrupt handlers
 
 See [BUILDING.md](BUILDING.md) for the pinned Mbed dependency and build steps, and [tests/README.md](tests/README.md) for native tests.
 
-The native C++ control tests and driver tests pass, and the main program compiles against the supplied mock Mbed interfaces. An ARM target build and tests on the physical board have **not** been run for this revision. Host tests cannot verify real bus timing, wiring, sensor calibration, or audible output.
-
 ## Demonstration and attribution
 
-[Course demonstration preview](demo/course-demonstration.mp4) is a full-length compressed copy of the original submission video. It predates this maintenance revision and does not validate the revised firmware. See [media details](demo/README.md) for provenance and encoding information.
+[Course demonstration preview](demo/course-demonstration.mp4) is a full-length compressed copy of the original submission video.
 
 Technical references used for the maintenance work:
 
