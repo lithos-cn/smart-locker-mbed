@@ -1,6 +1,6 @@
 # Smart Locker Monitoring with Mbed
 
-A two-person Embedded Processors course project by **Li Lushi and Long Junlin**, using a NUCLEO-L432KC, ADXL345 accelerometer, TMP102 temperature sensor, two buttons, LEDs and a piezo buzzer.
+A two-person Embedded Processors course project, using a NUCLEO-L432KC, ADXL345 accelerometer, TMP102 temperature sensor, two buttons, LEDs and a piezo buzzer.
 
 The system combines a fixed button sequence with temperature and movement alerts. It is a classroom monitoring prototype: password acceptance produces feedback; no physical lock actuator is controlled.
 
@@ -40,8 +40,6 @@ The TMP102 I2C lines need pull-up resistors, which may already be fitted to the 
 Keep the board stationary during startup. The firmware allows sensor startup, then averages 32 accelerometer samples to establish the resting gravity vector. This avoids assuming that gravity always points along the Z axis. Failed startup checks remain an alarm condition; correct the wiring and reset to initialize again.
 
 Password feedback is timed without blocking the sensing loop. Interrupt handlers only signal an event; button sampling, debouncing, password handling and bus transactions run in the main thread. A held button counts once and must be released before another digit is accepted. Button input during active password feedback is ignored, except that an ambiguous overlapping press is rejected.
-
-Temperature thresholds are software checks. The TMP102 ALERT pin is unused. TMP102 uses signed 12-bit continuous conversion at 4 Hz; this firmware does not claim deep-sleep or measured power-saving performance. Movement detection compares the present acceleration vector with its fixed startup baseline, so changing the mounting orientation can intentionally trigger an alert. Short impacts between the 100 ms reads may be missed.
 
 ## Build and validation
 
